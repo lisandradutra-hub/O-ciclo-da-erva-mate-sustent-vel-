@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinho 2026 - O Ciclo Sustentável da Erva-Mate</title>
+    <style>
+        :root {
+            --verde-profundo: #132a13;
+            --verde-erva: #31572c;
+            --verde-folha: #4f772d;
+            --verde-claro: #ecf39e;
+            --verde-fundo: #f4f7f4;
+            --terra: #6f4e37;
+            --texto: #242424;
+            --branco: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--texto);
+            background-color: var(--verde-fundo);
+            margin: 0;
+            padding: 0;
+        }
+
+        .banner-principal {
+            background: linear-gradient(rgba(19, 42, 19, 0.85), rgba(49, 87, 44, 0.95)), 
+                        url('https://images.unsplash.com/photo-1516253593875-bd7ba052fbc5?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
+            color: var(--branco);
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .banner-principal h1 {
+            font-size: 2.8rem;
+            margin: 0 0 15px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+            font-weight: 800;
+        }
+
+        .banner-principal p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--verde-claro);
+            font-weight: 400;
+        }
+
+        .conteudo-wrapper {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .card-informativo {
+            background: var(--branco);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            margin-bottom: 35px;
+            border-bottom: 3px solid rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--verde-profundo);
+            border-left: 6px solid var(--terra);
+            padding-left: 15px;
+            margin-top: 0;
+            font-size: 1.9rem;
+            font-weight: 700;
+        }
+
+        h3 {
+            color: var(--verde-erva);
+            font-size: 1.3rem;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            text-align: justify;
+            color: #333333;
+        }
+
+        .container-imagem {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .imagem-erva-mate {
+            width: 100%;
+            max-height: 520px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border: 4px solid var(--branco);
+        }
+
+        .legenda-imagem {
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--verde-profundo);
+            margin-top: 10px;
+            font-weight: 600;
+            background-color: var(--verde-claro);
+            padding: 10px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .ciclo-tecnico-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 700px) {
+            .ciclo-tecnico-grid { grid-template-columns: 1fr; }
+        }
+
+        .bloco-ciclo {
+            background: #fafafa;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid var(--verde-folha);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .bloco-ciclo h4 {
+            margin: 0 0 10px 0;
+            font-size: 1.2rem;
+            color: var(--terra);
+        }
+
+        .painel-jogo-compacto {
+            background: var(--branco);
+            border: 3px solid var(--verde-profundo);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.1);
+            margin-top: 50px;
+        }
+
+        .topo-jogo {
+            background: var(--verde-profundo);
+            color: var(--branco);
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .status-sustentavel {
+            background: var(--verde-folha);
+            color: var(--branco);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .corpo-jogo {
+            padding: 30px;
+        }
+
+        .caixa-opcoes-compacta {
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .botao-opcao-jogo {
+            background: #fdfdfd;
+            border: 2px solid var(--verde-erva);
+            padding: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            text-align: left;
+            font-weight: 500;
+            color: var(--texto);
+            transition: all 0.2s ease;
+        }
+
+        .botao-opcao-jogo:hover {
+            background: var(--verde-claro);
+            color: var(--verde-profundo);
+            border-color: var(--verde-folha);
+            transform: translateY(-2px);
+        }
+
+        .botao-reiniciar-jogo {
+            background: var(--terra);
+            color: var(--branco);
+            text-align: center;
+            font-weight: bold;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .botao-reiniciar-jogo:hover {
+            background: var(--verde-profundo);
+            color: var(--branco);
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            background: var(--verde-profundo);
+            color: var(--branco);
+            margin-top: 70px;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="banner-principal">
+        <h1>O Ciclo Vital da Erva-Mate Sustentável 🍃</h1>
+        <p>Agrinho 2026 — Unindo a força da tradição ervateira com a conservação florestal e a inovação tecnológica no campo.</p>
+    </header>
+
+    <div class="conteudo-wrapper">
+        
+        <section class="card-informativo">
+            <h2>Agro Forte e Futuro Sustentável: O Caso da Erva-Mate</h2>
+            <p>A cultura da Erva-Mate (<em>Ilex paraguariensis</em>) representa uma das cadeias produtivas mais perfeitamente equilibradas da agricultura moderna. Como uma espécie arbórea nativa do ecossistema da Mata Atlântica e da Região de Floresta de Araucárias, o seu manejo correto demonstra que é perfeitamente viável atingir alta performance econômica ao mesmo tempo em que se conservam intactas as estruturas ambientais originais.</p>
+            
+            <h3>O Sistema Agroflorestal (Sombreado)</h3>
+            <p>Ao contrário de lavouras de monocultura intensiva, que exigem a completa remoção da cobertura florestal e o preparo mecanizado pesado do solo, a erva-mate atinge seu ápice de qualidade (com folhas ricas em propriedades nutricionais e sabor suave) quando cultivada <strong>sob o dossel das árvores nativas</strong>. Este sistema mantém a biodiversidade, serve de corredor ecológico para a fauna e impede a erosão hídrica, fixando nutrientes naturalmente na terra.</p>
+
+            <div class="container-imagem">
+                <img class="imagem-erva-mate" src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1000" alt="Cobertura de mata nativa no erval">
+                <div class="legenda-imagem">🌳 Registro técnico: Detalhe de uma das árvores nativas que formam a cobertura florestal e o sombreamento essencial para o desenvolvimento da erva-mate (não representa uma muda ou pé de erva-mate isolado).</div>
+            </div>
+        </section>
+
+        <section class="card-informativo">
+            <h2>As Etapas Técnicas do Ciclo da Erva-Mate</h2>
+            <p>O equilíbrio entre a produtividade do agronegócio e o meio ambiente é mantido ao longo de todas as fases da cadeia de suprimentos:</p>
+            
+            <div class="ciclo-tecnico-grid">
+                <div class="bloco-ciclo">
+                    <h4>1. Manejo Ecológico do Solo</h4>
+                    <p>Usa-se a cobertura morta e roçadas periódicas em vez de aração profunda. Isso evita a compactação do terreno e preserva microrganismos benéficos que nutrem as raízes da erva-mate de forma orgânica.</p>
+                </div>
+                <div class="bloco-ciclo">
+                    <h4>2. Poda e Colheita Seletiva</h4>
+                    <p>A colheita é feita de forma manual e criteriosa a cada 18 ou 24 meses. Os produtores retiram somente os galhos e folhas na maturação correta, garantindo que a planta permaneça viva e forte para os ciclos seguintes.</p>
+                </div>
+                <div class="bloco-ciclo">
+                    <h4>3. Sapeco e Inovação Industrial</h4>
+                    <p>Imediatamente após a colheita, as folhas passam pelo sapeco (rápida passagem pelo fogo) para evitar a oxidação. As indústrias sustentáveis substituíram os antigos fornos poluentes por queimadores modernos a base de biomassa renovável.</p>
+                </div>
+                <div class="bloco-ciclo">
+                    <h4>4. Rastreabilidade e Valor Agregado</h4>
+                    <p>O produto final chega ao consumidor com selos de origem certificada. O mercado atual valoriza e paga mais por marcas que comprovam que a produção do chimarrão ou do chá protegeu nascentes de água e florestas nativas.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="painel-jogo-compacto" id="secao-jogo">
+            <div class="topo-jogo">
+                <span>SIMULADOR DE GESTÃO RÁPIDO: Decisões no Erval 🧉</span>
+                <div class="status-sustentavel">Equilíbrio Ambiental: <span id="pontos-jogo">100%</span></div>
+            </div>
+            
+            <div class="corpo-jogo">
+                <div id="narrativa-jogo">
+                    <h3>Cenário 1: Expansionismo da Área Comercial</h3>
+                    <p>Você precisa expandir os blocos de colheita da sua propriedade. Para manter a biodiversidade intacta e a alta rentabilidade, qual método você escolhe?</p>
+                </div>
+
+                <div class="caixa-opcoes-compacta" id="opcoes-jogo">
+                    <button class="botao-opcao-jogo" onclick="executarJogada(1, 'sustentavel')">Adotar o plantio sombreado integrado à floresta de árvores nativas existente.</button>
+                    <button class="botao-opcao-jogo" onclick="executarJogada(1, 'agressivo')">Remover as árvores nativas locais para estabelecer um cultivo intensivo a pleno sol.</button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Aplicação Desenvolvida com HTML, CSS e JavaScript para o Programa Agrinho 2026.</p>
+        <p>Tema: Agro forte, futuro sustentável: equilíbrio entre produção e meio ambiente.</p>
+    </footer>
+
+    <script>
+        let pontuacaoSustentavel = 100;
+
+        const cenariosDoJogo = {
+            2: {
+                titulo: "Cenário 2: Processamento Térmico",
+                texto: "Suas folhas nativas foram colhidas! No processo de sapeco e secagem, qual matriz energética sua indústria usará?",
+                alternativas: [
+                    { text: "Instalar um queimador ecológico a base de biomassa reciclada e cavacos de eucalipto reflorestado.", tipo: "sustentavel" },
+                    { text: "Utilizar lenha comum de fontes não monitoradas para diminuir os custos operacionais imediatos.", tipo: "agressivo" }
+                ]
+            }
+        };
+
+        function executarJogada(etapaAtual, tipoDeDecisao) {
+            if (tipoDeDecisao === 'agressivo') {
+                pontuacaoSustentavel -= 50;
+                if (pontuacaoSustentavel < 0) pontuacaoSustentavel = 0;
+            }
+
+            document.getElementById("pontos-jogo").textContent = pontuacaoSustentavel + "%";
+            
+            let proximaEtapa = etapaAtual + 1;
+            renderizarEtapaJogo(proximaEtapa);
+        }
+
+        function renderizarEtapaJogo(numeroEtapa) {
+            const narrativaJogo = document.getElementById("narrativa-jogo");
+            const opcoesJogo = document.getElementById("opcoes-jogo");
+
+            if (numeroEtapa === 3) {
+                opcoesJogo.innerHTML = '<button class="botao-opcao-jogo botao-reiniciar-jogo" onclick="window.location.reload()">Reiniciar Simulador 🔄</button>';
+                
+                if (pontuacaoSustentavel >= 70) {
+                    narrativaJogo.innerHTML = '<h3>🥇 Diagnóstico: Produtor Modelo Sustentável!</h3><p>Excelente! Suas decisões demonstraram de forma perfeita o tema do Agrinho 2026. Você obteve uma produção economicamente forte mantendo a integridade ecológica do ecossistema nativo!</p>';
+                } else {
+                    narrativaJogo.innerHTML = '<h3>⚠️ Diagnóstico: Alerta de Manejo Incorreto</h3><p>Atenção. Suas escolhas priorizaram o ganho imediato, comprometendo a cobertura florestal nativa. A longo prazo, a instabilidade do solo e pragas severas reduzirão a rentabilidade financeira da fazenda.</p>';
+                }
+                return;
+            }
+
+            const dadosCenario = cenariosDoJogo[numeroEtapa];
+            narrativaJogo.innerHTML = "<h3>" + dadosCenario.titulo + "</h3><p>" + dadosCenario.texto + "</p>";
+            
+            opcoesJogo.innerHTML = "";
+            dadosCenario.alternativas.forEach(item => {
+                const botao = document.createElement("button");
+                botao.className = "botao-opcao-jogo";
+                botao.textContent = item.text;
+                botao.onclick = () => executarJogada(numeroEtapa, item.tipo);
+                opcoesJogo.appendChild(botao);
+            });
+        }
+    </script>
+</body>
+</html>
